@@ -1,32 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documen</title>
-    <style>
-        #kembali{
-            color: blue;
-        }
-    </style>
-</head>
-<body>
-    <h1>Setting</h1>
-    <form action="">
-        <p>
-            <label for="">Urut Berdasarkan : </label>
-            <label for=""><input type="radio" name="urut" id="tanggal" value="tanggal" checked required> Tanggal</label>
-            <label for=""><input type="radio" name="urut" id="nominal" value="nominal"required> Nominal</label>
-        </p>
-        <p>
-            <label for="">Arah : </label>
-            <label for=""><input type="radio" name="arah" id="ascending" value="ascending" checked required> Ascending</label>
-            <label for=""><input type="radio" name="arah" id="descending" value="descending" required> Descending</label>
-        </p>
+<?php
+if(isset($_POST['simpan'])){
+    $sort_by = $_POST['sort_by'];
+    $order = $_POST['order'];
 
-        <button type="submit" name="btnSubmit" value="Simpan">Simpan</button>
+    setcookie("sort_by", $sort_by, time()+3600);
+    setcookie("order", $order, time()+3600);
+
+    header("Location: index.php");
+}
+?>
+
+<style>
+    body {
+        font-family:'Segoe UI',sans-serif;
+        background:#f5f7fa;margin:0;
+        padding:20px;color:#333;
+    }
+    .container {
+        max-width:500px;
+        margin:auto;background:#fff;
+        padding:25px;border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    } 
+    h2 {
+        margin-top:0;
+    }
+    .btn{
+        padding:10px;
+        border:none;border-radius:8px;
+        background:#4a90e2;color:#fff;
+        cursor:pointer;
+    } 
+    .btn:hover{
+        background:#357abd;
+    }
+    a{
+        color:#4a90e2;text-decoration:none;
+    }
+    .radio-group{
+        margin-bottom:15px;
+    }
+
+</style>
+
+
+<div class="container">
+    <h2>Setting</h2>
+
+    <form method="POST">
+
+    <div class="radio-group">
+        <p>Urut berdasarkan:</p>
+        <input type="radio" name="sort_by" value="tanggal" checked> Tanggal<br>
+        <input type="radio" name="sort_by" value="nominal"> Nominal<br>
+    </div>
+    
+    <div class="radio-group">
+        <p>Urutan:</p>
+        <input type="radio" name="order" value="asc" checked> Ascending<br>
+        <input type="radio" name="order" value="desc"> Descending<br><br>
+    </div>
+    
+    <button type="submit" name="simpan">Simpan</button>
+
     </form>
+
     <br>
-    <a href="index.php" id="kembali"><< Kembali</a>
-</body>
-</html>
+    <a href="index.php">Kembali</a>
+</div>
