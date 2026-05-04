@@ -1,15 +1,12 @@
 <?php
 $data = [];
     if(isset($_COOKIE['transaksi'])){
-        //setcookie("transaksi","",time()-3600); -->kalau mau hapus cookie
         $data = $_COOKIE['transaksi'];
     }
 
-    // Declaration
     $sort_by = $_COOKIE['sort_by'] ?? 'tanggal';
     $order = $_COOKIE['order'] ?? 'asc';
 
-    // sorting
     if($sort_by == 'tanggal'){
         if($order == 'asc'){
             ksort($data);
